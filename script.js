@@ -42,21 +42,32 @@ const dino = {
         this.gamePiece.draw();
     },
     move: function() {
-        dino.gamePiece.x += 10;
+        this.gamePiece.x += 10;
     }
 };
 
+const obstacle = {
+    component: new Component(20, 50, "gray", 780, 350),
+    draw: function() {
+        this.component.draw();
+    },
+    move: function() {
+        this.component.x -= 10;
+    }
+}
+
 function handleKeyPress(e) {
     if (e.key == ' ') {
-        dino.gamePiece.y -= 50;
+        dino.gamePiece.y -= 60;
     }
 }
 
 function update() {
     gameBoard.clear();
     gameBoard.draw();
-    dino.move();
     dino.draw();
+    obstacle.move();
+    obstacle.draw();
 }
 
 gameBoard.start();
