@@ -1,5 +1,6 @@
 const gameBoard = {
     canvas: document.createElement("canvas"),
+
     start: function() {
         this.canvas.width = 800;
         this.canvas.height = 400;
@@ -7,13 +8,28 @@ const gameBoard = {
         this.context.fillStyle = "#ADD8E6"; 
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
         document.body.append(this.canvas);
+
+        dino.draw();
+        this.createObstacle();
+        document.addEventListener('keydown', handleKeyPress);
+        setInterval(update, 100);
+        setInterval(this.createObstacle, 4000);
     },
+
     draw: function() {
         this.context.fillStyle = "#ADD8E6";
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
     },
+
     clear: function() {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    },
+
+    obstacles: [],
+
+    createObstacle: function() {
+        // Push only works the first time
+        this.obstacles.push(new Component(20, 50, "gray", 780, 350));
     }
 };
 
@@ -50,8 +66,6 @@ const dino = {
     }
 };
 
-const obstacles = [];
-
 function handleKeyPress(e) {
     if (e.key == ' ') {
         dino.jump();
@@ -63,16 +77,10 @@ function update() {
     gameBoard.draw();
     dino.draw();
 
-    obstacles.push(new Component(20, 50, "gray", 780, 350));
-
-    obstacles.forEach((obstacle) => {
+    gameBoard.obstacles.forEach((obstacle) => {
         obstacle.move();
         obstacle.draw();
     });
 }
 
 gameBoard.start();
-dino.draw();
-
-document.addEventListener('keydown', handleKeyPress);
-setInterval(update, 100);
