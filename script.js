@@ -1,8 +1,8 @@
 const gameBoard = {
     canvas: document.createElement("canvas"),
     start: function() {
-        this.canvas.width = 500;
-        this.canvas.height = 500;
+        this.canvas.width = 800;
+        this.canvas.height = 400;
         this.context = this.canvas.getContext("2d");
         this.context.fillStyle = "#ADD8E6"; 
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -30,7 +30,7 @@ class Component {
 }
 
 const dino = {
-    gamePiece: new Component(30, 30, "green", 0, 470),
+    gamePiece: new Component(30, 30, "green", 0, 370),
     drawDino: function() {
         this.gamePiece.draw();
     }
