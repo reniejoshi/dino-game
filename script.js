@@ -7,6 +7,13 @@ const gameBoard = {
         this.context.fillStyle = "#ADD8E6"; 
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
         document.body.append(this.canvas);
+    },
+    draw: function() {
+        this.context.fillStyle = "#ADD8E6";
+        this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    },
+    clear: function() {
+        this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
     }
 };
 
@@ -31,10 +38,29 @@ class Component {
 
 const dino = {
     gamePiece: new Component(30, 30, "green", 0, 370),
-    drawDino: function() {
+    draw: function() {
         this.gamePiece.draw();
+    },
+    move: function() {
+        dino.gamePiece.x += 10;
     }
 };
 
+function handleKeyPress(e) {
+    if (e.key == ' ') {
+        dino.gamePiece.y -= 50;
+    }
+}
+
+function update() {
+    gameBoard.clear();
+    gameBoard.draw();
+    dino.move();
+    dino.draw();
+}
+
 gameBoard.start();
-dino.drawDino();
+dino.draw();
+
+document.addEventListener('keydown', handleKeyPress);
+setInterval(update, 100);
