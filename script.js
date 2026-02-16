@@ -43,6 +43,9 @@ const dino = {
     },
     move: function() {
         this.gamePiece.x += 10;
+    },
+    jump: function() {
+        this.gamePiece.y -= 60;
     }
 };
 
@@ -58,7 +61,7 @@ const obstacle = {
 
 function handleKeyPress(e) {
     if (e.key == ' ') {
-        dino.gamePiece.y -= 60;
+        dino.jump();
     }
 }
 
