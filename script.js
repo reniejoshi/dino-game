@@ -34,6 +34,10 @@ class Component {
         this.context.fillStyle = this.color;
         this.context.fillRect(this.x, this.y, this.width, this.height);
     }
+
+    move() {
+        this.x -= 10;
+    }
 }
 
 const dino = {
@@ -41,23 +45,12 @@ const dino = {
     draw: function() {
         this.gamePiece.draw();
     },
-    move: function() {
-        this.gamePiece.x += 10;
-    },
     jump: function() {
         this.gamePiece.y -= 60;
     }
 };
 
-const obstacle = {
-    component: new Component(20, 50, "gray", 780, 350),
-    draw: function() {
-        this.component.draw();
-    },
-    move: function() {
-        this.component.x -= 10;
-    }
-}
+const obstacles = [];
 
 function handleKeyPress(e) {
     if (e.key == ' ') {
@@ -69,8 +62,13 @@ function update() {
     gameBoard.clear();
     gameBoard.draw();
     dino.draw();
-    obstacle.move();
-    obstacle.draw();
+
+    obstacles.push(new Component(20, 50, "gray", 780, 350));
+
+    obstacles.forEach((obstacle) => {
+        obstacle.move();
+        obstacle.draw();
+    });
 }
 
 gameBoard.start();
