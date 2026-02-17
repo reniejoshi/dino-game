@@ -21,7 +21,7 @@ const gameBoard = {
         document.addEventListener('keydown', handleKeyPress);
         //setInterval(this.createObstacle, 4000);
 
-        this.scoreP.textContent = this.score;
+        this.displayScore();
 
         this.gameBoardDiv.append(this.canvas, this.scoreP);
         document.body.append(this.gameBoardDiv);
@@ -34,6 +34,14 @@ const gameBoard = {
 
     clear: function() {
         this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    },
+
+    updateScore: function() {
+        this.score++;
+    },
+
+    displayScore: function() {
+        this.scoreP.textContent = this.score;
     },
 
     obstacles: [],
@@ -104,6 +112,8 @@ function handleKeyPress(e) {
 function update() {
     gameBoard.clear();
     gameBoard.draw();
+    gameBoard.updateScore();
+    gameBoard.displayScore();
     dino.draw();
 
     gameBoard.obstacles.forEach((obstacle) => {
