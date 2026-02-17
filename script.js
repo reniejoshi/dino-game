@@ -76,7 +76,7 @@ const dino = {
         obstacle.top = obstacle.y;
         obstacle.bottom = obstacle.top + obstacle.height;
 
-        if (this.right == obstacle.left) {
+        if (this.right >= obstacle.left && this.bottom >= obstacle.top) {
             console.log(`Dino top: ${this.top}, Dino bottom: ${this.bottom}, Dino left: ${this.left}, Dino right: ${this.right}`);
             console.log(`Obstacle top: ${obstacle.top}, Obstacle bottom: ${obstacle.bottom}, Obstacle left: ${obstacle.left}, Obstacle right: ${obstacle.right}`);
             console.log("Dino crashed into obstacle!");
