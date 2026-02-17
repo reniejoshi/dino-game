@@ -92,7 +92,6 @@ const dino = {
 
     jump: function() {
         this.gamePiece.y = clamp(this.gamePiece.y - this.jumpHeight, gameBoard.canvas.height - this.gamePiece.height - this.jumpHeight, gameBoard.canvas.height);
-        console.log(`Dino x: ${this.gamePiece.x}, Dino y: ${this.gamePiece.y}`);
     },
 
     updateGravity: function() {
