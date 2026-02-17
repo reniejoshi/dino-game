@@ -9,6 +9,8 @@ const gameBoard = {
 
     score: 0,
 
+    gravity: 5,
+
     start: function() {
         this.canvas.width = 800;
         this.canvas.height = 400;
@@ -80,9 +82,24 @@ const dino = {
     draw: function() {
         this.gamePiece.draw();
     },
+
+    fall: function() {
+        this.gamePiece.y += gameBoard.gravity;
+    },
+
     jump: function() {
         this.gamePiece.y -= 60;
     },
+
+    isFlying: function() {
+        const ground = gameBoard.canvas.height - this.gamePiece.height;
+        if (this.gamePiece.y == ground) {
+            gameBoard.gravity = 0;
+        } else {
+            gameBoard.gravity = 5;
+        }
+    },
+
     checkCrashWith: function(obstacle) {
         this.left = this.gamePiece.x;
         this.right = this.left + this.gamePiece.width;
@@ -114,6 +131,8 @@ function update() {
     gameBoard.draw();
     gameBoard.updateScore();
     gameBoard.displayScore();
+    dino.isFlying();
+    dino.fall();
     dino.draw();
 
     gameBoard.obstacles.forEach((obstacle) => {
