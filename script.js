@@ -1,7 +1,13 @@
 const updateInterval = setInterval(update, 100);
 
 const gameBoard = {
+    gameBoardDiv: document.createElement('div'),
+
     canvas: document.createElement("canvas"),
+
+    scoreP: document.createElement('p'),
+
+    score: 0,
 
     start: function() {
         this.canvas.width = 800;
@@ -9,12 +15,16 @@ const gameBoard = {
         this.context = this.canvas.getContext("2d");
         this.context.fillStyle = "#ADD8E6"; 
         this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        document.body.append(this.canvas);
 
         dino.draw();
         this.createObstacle();
         document.addEventListener('keydown', handleKeyPress);
         //setInterval(this.createObstacle, 4000);
+
+        this.scoreP.textContent = this.score;
+
+        this.gameBoardDiv.append(this.canvas, this.scoreP);
+        document.body.append(this.gameBoardDiv);
     },
 
     draw: function() {
