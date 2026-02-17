@@ -144,12 +144,20 @@ function update() {
     dino.fall();
     dino.draw();
 
-    gameBoard.obstacles.forEach((obstacle) => {
-        obstacle.move();
-        obstacle.draw();
+    if (gameBoard.obstacles.length != 0) {
+        gameBoard.obstacles.forEach(obstacle => {
+            obstacle.move();
+            obstacle.draw();
 
-        dino.checkCrashWith(obstacle);
-    });
+            if (obstacle.x < 0) {
+                gameBoard.obstacles.shift();
+            }
+
+            if (gameBoard.obstacles.length != 0) {
+                dino.checkCrashWith(obstacle);
+            }
+        });
+    }
 }
 
 gameBoard.start();
