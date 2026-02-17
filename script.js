@@ -79,6 +79,7 @@ class Component {
 
 const dino = {
     gamePiece: new Component(30, 30, "green", 0, 370),
+
     draw: function() {
         this.gamePiece.draw();
     },
@@ -87,17 +88,15 @@ const dino = {
         this.gamePiece.y += gameBoard.gravity;
     },
 
+    jumpHeight: 100,
+
     jump: function() {
-        this.gamePiece.y -= 60;
+        this.gamePiece.y = clamp(this.gamePiece.y - this.jumpHeight, gameBoard.canvas.height - this.gamePiece.height - this.jumpHeight, gameBoard.canvas.height);
+        console.log(`Dino x: ${this.gamePiece.x}, Dino y: ${this.gamePiece.y}`);
     },
 
     updateGravity: function() {
-        const ground = gameBoard.canvas.height - this.gamePiece.height;
-        if (this.gamePiece.y == ground) {
-            gameBoard.gravity = 0;
-        } else {
-            gameBoard.gravity = 5;
-        }
+        gameBoard.gravity = this.isJumping() ? 5 : 0;
     },
 
     checkCrashWith: function(obstacle) {
@@ -117,13 +116,23 @@ const dino = {
             console.log("Dino crashed into obstacle!");
             clearInterval(updateInterval);
         }
+    },
+
+    isJumping() {
+        const ground = gameBoard.canvas.height - this.gamePiece.height;
+
+        return !(this.gamePiece.y == ground);
     }
 };
 
 function handleKeyPress(e) {
-    if (e.key == ' ') {
+    if (e.key == ' ' && !dino.isJumping()) {
         dino.jump();
     }
+}
+
+function clamp(number, min, max){
+    return Math.min(Math.max(number, min), max);
 }
 
 function update() {
