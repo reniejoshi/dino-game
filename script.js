@@ -91,7 +91,7 @@ const dino = {
         this.gamePiece.y -= 60;
     },
 
-    isFlying: function() {
+    updateGravity: function() {
         const ground = gameBoard.canvas.height - this.gamePiece.height;
         if (this.gamePiece.y == ground) {
             gameBoard.gravity = 0;
@@ -131,7 +131,7 @@ function update() {
     gameBoard.draw();
     gameBoard.updateScore();
     gameBoard.displayScore();
-    dino.isFlying();
+    dino.updateGravity();
     dino.fall();
     dino.draw();
 
