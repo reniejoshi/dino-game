@@ -13,7 +13,7 @@ const gameBoard = {
         this.createObstacle();
         document.addEventListener('keydown', handleKeyPress);
         setInterval(update, 100);
-        setInterval(this.createObstacle, 4000);
+        //setInterval(this.createObstacle, 4000);
     },
 
     draw: function() {
@@ -63,6 +63,23 @@ const dino = {
     },
     jump: function() {
         this.gamePiece.y -= 60;
+    },
+    checkCrashWith: function(obstacle) {
+        this.left = this.gamePiece.x;
+        this.right = this.left + this.gamePiece.width;
+        this.top = this.gamePiece.y;
+        this.bottom = this.top + this.gamePiece.height;
+
+        obstacle.left = obstacle.x;
+        obstacle.right = obstacle.left + obstacle.width;
+        obstacle.top = obstacle.y;
+        obstacle.bottom = obstacle.top + obstacle.height;
+
+        if (this.right == obstacle.left) {
+            console.log(`Dino top: ${this.top}, Dino bottom: ${this.bottom}, Dino left: ${this.left}, Dino right: ${this.right}`);
+            console.log(`Obstacle top: ${obstacle.top}, Obstacle bottom: ${obstacle.bottom}, Obstacle left: ${obstacle.left}, Obstacle right: ${obstacle.right}`);
+            console.log("Dino crashed into obstacle!");
+        }
     }
 };
 
@@ -80,6 +97,8 @@ function update() {
     gameBoard.obstacles.forEach((obstacle) => {
         obstacle.move();
         obstacle.draw();
+
+        dino.checkCrashWith(obstacle);
     });
 }
 
