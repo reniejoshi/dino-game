@@ -1,4 +1,5 @@
 const updateInterval = setInterval(update, 100);
+const createObstacleInterval = setInterval(() => gameBoard.createObstacle(), 2000);
 
 const gameBoard = {
     gameBoardDiv: document.createElement('div'),
@@ -21,7 +22,6 @@ const gameBoard = {
         dino.draw();
         this.createObstacle();
         document.addEventListener('keydown', handleKeyPress);
-        //setInterval(this.createObstacle, 4000);
 
         this.displayScore();
 
@@ -49,7 +49,6 @@ const gameBoard = {
     obstacles: [],
 
     createObstacle: function() {
-        // Push only works the first time
         this.obstacles.push(new Component(20, 50, "gray", 780, 350));
     }
 };
@@ -114,6 +113,7 @@ const dino = {
             console.log(`Obstacle top: ${obstacle.top}, Obstacle bottom: ${obstacle.bottom}, Obstacle left: ${obstacle.left}, Obstacle right: ${obstacle.right}`);
             console.log("Dino crashed into obstacle!");
             clearInterval(updateInterval);
+            clearInterval(createObstacleInterval);
         }
     },
 
