@@ -1,5 +1,4 @@
 const updateInterval = setInterval(update, 100);
-const createObstacleInterval = setInterval(() => gameBoard.createObstacle(), 2000);
 
 const gameBoard = {
     gameBoardDiv: document.createElement('div'),
@@ -113,7 +112,6 @@ const dino = {
             console.log(`Obstacle top: ${obstacle.top}, Obstacle bottom: ${obstacle.bottom}, Obstacle left: ${obstacle.left}, Obstacle right: ${obstacle.right}`);
             console.log("Dino crashed into obstacle!");
             clearInterval(updateInterval);
-            clearInterval(createObstacleInterval);
         }
     },
 
@@ -133,6 +131,12 @@ function handleKeyPress(e) {
 function clamp(number, min, max){
     return Math.min(Math.max(number, min), max);
 }
+
+function generateRandomDelay(min, max) {
+    return Math.floor(Math.random() * (max - min)) + min;
+}
+
+let isTimerScheduled = false;
 
 function update() {
     gameBoard.clear();
@@ -156,6 +160,16 @@ function update() {
                 dino.checkCrashWith(obstacle);
             }
         });
+    }
+
+    if (!isTimerScheduled) {
+        isTimerScheduled = true;
+
+        const delay = generateRandomDelay(2000, 5000);
+        setTimeout(() => {
+            gameBoard.createObstacle();
+            isTimerScheduled = false;
+        }, delay);
     }
 }
 
